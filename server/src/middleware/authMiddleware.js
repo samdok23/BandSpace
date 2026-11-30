@@ -1,0 +1,33 @@
+const jwt = require("jsonwebtoken");
+
+function verifyToken(req, res, next) {
+    console.log("Authorization header:", req.headers.authorization ? "RECEIVED" : "MISSING");
+
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            message: "Please log in to continue."
+        });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        console.log("Token verified successfully!");
+
+        req.user = decoded;
+        next();
+
+    } catch (error) {
+        console.log("JWT verification error:", error.message);
+
+        return res.status(401).json({
+            message: "Invalid or expired login session."
+        });
+    }
+}
+
+module.exports = verifyToken;
