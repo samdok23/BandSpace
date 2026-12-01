@@ -140,6 +140,7 @@ function AdminStudios() {
     return (
         <div style={containerStyle}>
             <h1>Studio Management</h1>
+
             <p style={subtitleStyle}>
                 Add, edit, and manage your BandSpace studios.
             </p>
@@ -240,11 +241,11 @@ function AdminStudios() {
                 </form>
 
                 {message && (
-                    <p style={{ color: "#166534" }}>{message}</p>
+                    <p style={{ color: "#D1D5DB" }}>{message}</p>
                 )}
 
                 {error && (
-                    <p style={{ color: "#dc2626" }}>{error}</p>
+                    <p style={{ color: "#f87171" }}>{error}</p>
                 )}
             </div>
 
@@ -282,8 +283,8 @@ function AdminStudios() {
                             <strong>Status:</strong>{" "}
                             <span style={{
                                 color: studio.status === "available"
-                                    ? "#166534"
-                                    : "#dc2626",
+                                    ? "#22C55E"
+                                    : "#9CA3AF",
                                 fontWeight: "bold"
                             }}>
                                 {studio.status.toUpperCase()}
@@ -316,17 +317,19 @@ const containerStyle = {
     maxWidth: "1000px",
     margin: "30px auto",
     padding: "20px",
-    fontFamily: "Arial, sans-serif"
+    fontFamily: "Arial, sans-serif",
+    color: "#FFFFFF"
 };
 
 const subtitleStyle = {
-    color: "#666",
+    color: "#D1D5DB",
     marginBottom: "25px"
 };
 
 const formCardStyle = {
-    backgroundColor: "#fff",
-    border: "1px solid #ddd",
+    backgroundColor: "#111C30",
+    color: "#FFFFFF",
+    border: "1px solid #263653",
     borderRadius: "10px",
     padding: "25px",
     marginBottom: "35px"
@@ -335,7 +338,8 @@ const formCardStyle = {
 const labelStyle = {
     display: "block",
     marginBottom: "6px",
-    fontWeight: "bold"
+    fontWeight: "bold",
+    color: "#FFFFFF"
 };
 
 const inputStyle = {
@@ -343,8 +347,10 @@ const inputStyle = {
     padding: "12px",
     marginBottom: "15px",
     boxSizing: "border-box",
-    border: "1px solid #ccc",
-    borderRadius: "5px"
+    border: "1px solid #374151",
+    borderRadius: "5px",
+    backgroundColor: "#080D19",
+    color: "#FFFFFF"
 };
 
 const textareaStyle = {
@@ -355,7 +361,7 @@ const textareaStyle = {
 
 const saveButtonStyle = {
     padding: "12px 20px",
-    backgroundColor: "#166534",
+    backgroundColor: "#6B7280",
     color: "white",
     border: "none",
     borderRadius: "5px",
@@ -365,7 +371,7 @@ const saveButtonStyle = {
 
 const cancelButtonStyle = {
     ...saveButtonStyle,
-    backgroundColor: "#555"
+    backgroundColor: "#374151"
 };
 
 const gridStyle = {
@@ -375,15 +381,16 @@ const gridStyle = {
 };
 
 const studioCardStyle = {
-    backgroundColor: "white",
-    border: "1px solid #ddd",
+    backgroundColor: "#111C30",
+    color: "#FFFFFF",
+    border: "1px solid #263653",
     borderRadius: "10px",
     padding: "20px"
 };
 
 const editButtonStyle = {
     padding: "9px 16px",
-    backgroundColor: "#1d4ed8",
+    backgroundColor: "#2583FF",
     color: "white",
     border: "none",
     borderRadius: "5px",
@@ -393,7 +400,7 @@ const editButtonStyle = {
 
 const deleteButtonStyle = {
     padding: "9px 16px",
-    backgroundColor: "#dc2626",
+    backgroundColor: "#6B7280",
     color: "white",
     border: "none",
     borderRadius: "5px",

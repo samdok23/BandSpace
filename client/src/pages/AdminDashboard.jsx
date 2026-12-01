@@ -119,7 +119,7 @@ function AdminDashboard() {
         <div style={containerStyle}>
             <h1>Admin Dashboard</h1>
 
-            <p style={{ color: "#666" }}>
+            <p style={{ color: "#D1D5DB" }}>
                 Manage studios and monitor customer reservations.
             </p>
 
@@ -183,7 +183,7 @@ function AdminDashboard() {
                     <h2>Customer Reservations</h2>
 
                     {message && (
-                        <p style={{ color: "green", fontWeight: "bold" }}>
+                        <p style={{ color: "#FFFFFF", fontWeight: "bold" }}>
                             {message}
                         </p>
                     )}
@@ -191,7 +191,7 @@ function AdminDashboard() {
                     {loading && <p>Loading reservations...</p>}
 
                     {error && (
-                        <p style={{ color: "red" }}>{error}</p>
+                        <p style={{ color: "#f87171" }}>{error}</p>
                     )}
 
                     {!loading && !error && reservations.length === 0 && (
@@ -315,7 +315,8 @@ const containerStyle = {
     maxWidth: "1200px",
     margin: "30px auto",
     padding: "20px",
-    fontFamily: "Arial, sans-serif"
+    fontFamily: "Arial, sans-serif",
+    color: "#FFFFFF"
 };
 
 const tabContainerStyle = {
@@ -327,15 +328,15 @@ const tabContainerStyle = {
 
 const tabButtonStyle = {
     padding: "12px 20px",
-    backgroundColor: "#e5e7eb",
-    color: "#333",
+    backgroundColor: "#374151",
+    color: "#FFFFFF",
     border: "none",
     borderRadius: "5px",
     cursor: "pointer"
 };
 
 const activeTabStyle = {
-    backgroundColor: "#166534",
+    backgroundColor: "#2583FF",
     color: "white"
 };
 
@@ -348,8 +349,9 @@ const summaryStyle = {
 
 const summaryCardStyle = {
     padding: "20px",
-    backgroundColor: "#f0fdf4",
-    border: "1px solid #ddd",
+    backgroundColor: "#111C30",
+    color: "#FFFFFF",
+    border: "1px solid #263653",
     borderRadius: "10px"
 };
 
@@ -363,15 +365,17 @@ const tableStyle = {
     width: "100%",
     minWidth: "1100px",
     borderCollapse: "collapse",
-    backgroundColor: "white"
+    backgroundColor: "#111C30",
+    color: "#FFFFFF"
 };
 
 const cellStyle = {
     padding: "12px",
-    border: "1px solid #ddd",
+    border: "1px solid #263653",
     textAlign: "left",
     fontSize: "13px",
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
+    color: "#FFFFFF"
 };
 
 const statusStyle = {
@@ -388,7 +392,7 @@ const actionContainerStyle = {
 
 const approveButtonStyle = {
     padding: "8px 12px",
-    backgroundColor: "#166534",
+    backgroundColor: "#2583FF",
     color: "white",
     border: "none",
     borderRadius: "5px",
@@ -397,7 +401,7 @@ const approveButtonStyle = {
 
 const rejectButtonStyle = {
     padding: "8px 12px",
-    backgroundColor: "#991b1b",
+    backgroundColor: "#6B7280",
     color: "white",
     border: "none",
     borderRadius: "5px",

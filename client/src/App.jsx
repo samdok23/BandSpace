@@ -18,7 +18,6 @@ function App() {
         try {
             const savedUser = JSON.parse(localStorage.getItem("user"));
             const token = localStorage.getItem("token");
-
             return token ? savedUser : null;
         } catch {
             return null;
@@ -49,28 +48,72 @@ function App() {
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
-
         setUser(null);
         setCurrentPage("studios");
+    };
+
+    const openPage = (page) => {
+        if (
+            ["reservation", "myReservations", "admin"].includes(page) &&
+            (!user || !localStorage.getItem("token"))
+        ) {
+            setCurrentPage("login");
+            return;
+        }
+
+        setCurrentPage(page);
+    };
+
+    const isAvailable = (studio) => studio.status === "available";
+
+    const getStudioImage = (studio) => {
+        const name = studio.name.toLowerCase();
+
+        if (name.includes("studio a") || name.includes("rehearsal")) {
+            return "/studio-a.jpg";
+        }
+
+        if (name.includes("studio b") || name.includes("recording")) {
+            return "/studio-b.jpg";
+        }
+
+        if (name.includes("studio c") || name.includes("practice")) {
+            return "/studio-c.jpg";
+        }
+
+        return "/studio-a.jpg";
     };
 
     if (currentPage === "admin") {
         if (!user || user.role !== "admin") {
             return (
                 <div style={pageStyle}>
-                    <h2>Access Denied</h2>
-                    <button onClick={() => setCurrentPage("studios")}>
-                        Back to Studios
-                    </button>
+                    <div style={innerPageStyle}>
+                        <h2>Access Denied</h2>
+                        <button
+                            style={primaryButton}
+                            onClick={() => setCurrentPage("studios")}
+                        >
+                            Back to Home
+                        </button>
+                    </div>
                 </div>
             );
         }
 
         return (
-            <div>
-                <button onClick={() => setCurrentPage("studios")}>
-                    Back to Studios
-                </button>
+            <div style={pageStyle}>
+                <header style={innerNav}>
+                    <h2 style={logo} onClick={() => setCurrentPage("studios")}>
+                        BandSpace
+                    </h2>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("studios")}
+                    >
+                        Back to Home
+                    </button>
+                </header>
                 <AdminDashboard />
             </div>
         );
@@ -78,10 +121,18 @@ function App() {
 
     if (currentPage === "register") {
         return (
-            <div>
-                <button onClick={() => setCurrentPage("studios")}>
-                    Back to Studios
-                </button>
+            <div style={pageStyle}>
+                <header style={innerNav}>
+                    <h2 style={logo} onClick={() => setCurrentPage("studios")}>
+                        BandSpace
+                    </h2>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("studios")}
+                    >
+                        Back to Home
+                    </button>
+                </header>
                 <Register onRegister={handleLogin} />
             </div>
         );
@@ -89,10 +140,18 @@ function App() {
 
     if (currentPage === "login") {
         return (
-            <div>
-                <button onClick={() => setCurrentPage("studios")}>
-                    Back to Studios
-                </button>
+            <div style={pageStyle}>
+                <header style={innerNav}>
+                    <h2 style={logo} onClick={() => setCurrentPage("studios")}>
+                        BandSpace
+                    </h2>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("studios")}
+                    >
+                        Back to Home
+                    </button>
+                </header>
                 <Login onLogin={handleLogin} />
             </div>
         );
@@ -100,15 +159,31 @@ function App() {
 
     if (currentPage === "reservation") {
         if (!user || !localStorage.getItem("token")) {
-            setCurrentPage("login");
-            return null;
+            return (
+                <div style={pageStyle}>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("login")}
+                    >
+                        Please log in to continue
+                    </button>
+                </div>
+            );
         }
 
         return (
-            <div>
-                <button onClick={() => setCurrentPage("studios")}>
-                    Back to Studios
-                </button>
+            <div style={pageStyle}>
+                <header style={innerNav}>
+                    <h2 style={logo} onClick={() => setCurrentPage("studios")}>
+                        BandSpace
+                    </h2>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("studios")}
+                    >
+                        Back to Home
+                    </button>
+                </header>
                 <Reservation />
             </div>
         );
@@ -116,181 +191,525 @@ function App() {
 
     if (currentPage === "myReservations") {
         if (!user || !localStorage.getItem("token")) {
-            setCurrentPage("login");
-            return null;
+            return (
+                <div style={pageStyle}>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("login")}
+                    >
+                        Please log in to continue
+                    </button>
+                </div>
+            );
         }
 
         return (
-            <div>
-                <button onClick={() => setCurrentPage("studios")}>
-                    Back to Studios
-                </button>
+            <div style={pageStyle}>
+                <header style={innerNav}>
+                    <h2 style={logo} onClick={() => setCurrentPage("studios")}>
+                        BandSpace
+                    </h2>
+                    <button
+                        style={secondaryButton}
+                        onClick={() => setCurrentPage("studios")}
+                    >
+                        Back to Home
+                    </button>
+                </header>
                 <MyReservations />
             </div>
         );
     }
 
     if (loading) {
-        return <h2>Loading studios...</h2>;
+        return (
+            <div style={pageStyle}>
+                <h2 style={{ textAlign: "center" }}>Loading studios...</h2>
+            </div>
+        );
     }
 
     if (error) {
-        return <h2>{error}</h2>;
+        return (
+            <div style={pageStyle}>
+                <h2 style={{ textAlign: "center" }}>{error}</h2>
+            </div>
+        );
     }
 
     return (
         <div style={pageStyle}>
-            <h1>BandSpace</h1>
-            <p>Find your perfect space to make music.</p>
+            <nav style={navStyle}>
+                <h2 style={logo} onClick={() => setCurrentPage("studios")}>
+                    BandSpace<span style={{ color: "#6B7280" }}>.</span>
+                </h2>
 
-            {user && <h3>Welcome, {user.name}!</h3>}
-
-            <div style={{ marginBottom: "25px" }}>
-                {!user && (
-                    <>
-                        <button
-                            onClick={() => setCurrentPage("register")}
-                            style={buttonStyle}
-                        >
-                            Create an Account
-                        </button>
-
-                        <button
-                            onClick={() => setCurrentPage("login")}
-                            style={darkButtonStyle}
-                        >
-                            Login
-                        </button>
-                    </>
-                )}
-
-                <button
-                    onClick={() => {
-                        if (!user || !localStorage.getItem("token")) {
-                            setCurrentPage("login");
-                        } else {
-                            setCurrentPage("reservation");
-                        }
-                    }}
-                    style={buttonStyle}
-                >
-                    Make a Reservation
-                </button>
-
-                <button
-                    onClick={() => {
-                        if (!user || !localStorage.getItem("token")) {
-                            setCurrentPage("login");
-                        } else {
-                            setCurrentPage("myReservations");
-                        }
-                    }}
-                    style={darkButtonStyle}
-                >
-                    My Reservations
-                </button>
-
-                {user?.role === "admin" && (
+                <div style={navLinks}>
                     <button
-                        onClick={() => setCurrentPage("admin")}
-                        style={adminButtonStyle}
+                        style={navButton}
+                        onClick={() => setCurrentPage("studios")}
                     >
-                        Admin Dashboard
+                        Home
                     </button>
-                )}
 
-                {user && (
-                    <button
-                        onClick={handleLogout}
-                        style={logoutButtonStyle}
-                    >
-                        Logout
-                    </button>
-                )}
-            </div>
+                    {user && (
+                        <button
+                            style={navButton}
+                            onClick={() => openPage("myReservations")}
+                        >
+                            My Reservations
+                        </button>
+                    )}
 
-            <h2>Available Band Studios</h2>
+                    {user?.role === "admin" && (
+                        <button
+                            style={navButton}
+                            onClick={() => openPage("admin")}
+                        >
+                            Admin Dashboard
+                        </button>
+                    )}
 
-            <div style={studioGridStyle}>
-                {studios.map((studio) => (
-                    <div key={studio.id} style={cardStyle}>
-                        <h3>{studio.name}</h3>
-                        <p>{studio.description}</p>
+                    {!user ? (
+                        <>
+                            <button
+                                style={navButton}
+                                onClick={() => setCurrentPage("login")}
+                            >
+                                Login
+                            </button>
 
-                        <p>
-                            <strong>Capacity:</strong>{" "}
-                            {studio.capacity} people
+                            <button
+                                style={primaryButton}
+                                onClick={() => setCurrentPage("register")}
+                            >
+                                Get Started
+                            </button>
+                        </>
+                    ) : (
+                        <button
+                            style={primaryButton}
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    )}
+                </div>
+            </nav>
+
+            <main>
+                <section style={heroStyle}>
+                    <div style={heroContent}>
+                        <p style={eyebrow}>YOUR MUSIC, YOUR SPACE</p>
+
+                        <h1 style={heroTitle}>
+                            Make Music.
+                            <br />
+                            Make Memories.
+                        </h1>
+
+                        <p style={heroDescription}>
+                            Find the perfect space to practice, create,
+                            record, and make music together.
                         </p>
 
-                        <p>
-                            <strong>Rental Rate:</strong>{" "}
-                            ₱{Number(studio.hourly_rate).toFixed(2)} / hour
-                        </p>
+                        {user && (
+                            <p style={welcomeText}>
+                                Welcome back, {user.name}!
+                            </p>
+                        )}
 
-                        <p>
-                            <strong>Operating Hours:</strong>{" "}
-                            {studio.operating_hours}
-                        </p>
-
-                        <p>
-                            <strong>Status:</strong> {studio.status}
-                        </p>
-
-                        <p>
-                            <strong>Equipment:</strong>{" "}
-                            {studio.equipment || "No equipment listed"}
-                        </p>
+                        <button
+                            style={heroButton}
+                            onClick={() => openPage("reservation")}
+                        >
+                            Reserve a Studio →
+                        </button>
                     </div>
-                ))}
-            </div>
+                </section>
+
+                <section style={studioSection}>
+                    <div style={sectionHeading}>
+                        <div>
+                            <p style={eyebrow}>FIND YOUR SOUND</p>
+                            <h2 style={sectionTitle}>
+                                Explore Our Studios
+                            </h2>
+                            <p style={sectionDescription}>
+                                Choose a space that matches your music needs.
+                            </p>
+                        </div>
+                    </div>
+
+                    {studios.length === 0 ? (
+                        <p>No studios available at the moment.</p>
+                    ) : (
+                        <div style={studioGrid}>
+                            {studios.map((studio) => (
+                                <div key={studio.id} style={studioCard}>
+                                    <img
+                                        src={getStudioImage(studio)}
+                                        alt={studio.name}
+                                        style={studioImage}
+                                    />
+
+                                    <div style={studioCardTop}>
+                                        <span style={studioCategory}>
+                                            BANDSPACE STUDIO
+                                        </span>
+
+                                        <span
+                                            style={{
+                                                ...statusBadge,
+                                                backgroundColor: "#374151",
+                                                color: "#FFFFFF"
+                                            }}
+                                        >
+                                            {studio.status}
+                                        </span>
+                                    </div>
+
+                                    <h3 style={studioName}>
+                                        {studio.name}
+                                    </h3>
+
+                                    <p style={studioDescription}>
+                                        {studio.description}
+                                    </p>
+
+                                    <div style={studioDetails}>
+                                        <p>
+                                            <strong>Capacity:</strong>{" "}
+                                            {studio.capacity} people
+                                        </p>
+
+                                        <p>
+                                            <strong>Operating Hours:</strong>{" "}
+                                            {studio.operating_hours}
+                                        </p>
+
+                                        <p>
+                                            <strong>Equipment:</strong>{" "}
+                                            {studio.equipment || "No equipment listed"}
+                                        </p>
+                                    </div>
+
+                                    <div style={cardFooter}>
+                                        <div>
+                                            <span style={priceLabel}>
+                                                Starting at
+                                            </span>
+                                            <h3 style={price}>
+                                                ₱{Number(studio.hourly_rate).toFixed(2)}
+                                                <span style={perHour}> / hour</span>
+                                            </h3>
+                                        </div>
+
+                                        <button
+                                            style={{
+                                                ...cardButton,
+                                                opacity: isAvailable(studio) ? 1 : 0.5,
+                                                cursor: isAvailable(studio)
+                                                    ? "pointer"
+                                                    : "not-allowed"
+                                            }}
+                                            disabled={!isAvailable(studio)}
+                                            onClick={() => openPage("reservation")}
+                                        >
+                                            {isAvailable(studio)
+                                                ? "Book Now"
+                                                : "Unavailable"}
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </section>
+
+                <section style={bottomBanner}>
+                    <h2>Ready to make some music?</h2>
+                    <p>
+                        Your next practice session starts with the right space.
+                    </p>
+                    <button
+                        style={heroButton}
+                        onClick={() => openPage("reservation")}
+                    >
+                        Book Your Session
+                    </button>
+                </section>
+            </main>
+
+            <footer style={footerStyle}>
+                <h2 style={footerLogo}>BandSpace.</h2>
+                <p>Find your sound. Create your music.</p>
+                <p>© 2026 BandSpace. All rights reserved.</p>
+            </footer>
         </div>
     );
 }
 
 const pageStyle = {
-    padding: "30px",
-    fontFamily: "Arial, sans-serif",
-    backgroundColor: "#f5f5f5",
-    minHeight: "100vh"
+    minHeight: "100vh",
+    backgroundColor: "#080D19",
+    color: "#FFFFFF",
+    fontFamily: "Arial, sans-serif"
 };
 
-const buttonStyle = {
-    padding: "12px 20px",
-    margin: "5px",
-    backgroundColor: "#166534",
-    color: "white",
+const navStyle = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "15px",
+    padding: "18px 7%",
+    backgroundColor: "#111C30",
+    color: "white"
+};
+
+const innerNav = {
+    ...navStyle,
+    marginBottom: "30px"
+};
+
+const logo = {
+    margin: 0,
+    fontSize: "27px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    color: "white"
+};
+
+const navLinks = {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "10px"
+};
+
+const navButton = {
+    background: "transparent",
     border: "none",
-    borderRadius: "5px",
+    color: "white",
+    padding: "10px",
+    cursor: "pointer",
+    fontSize: "14px"
+};
+
+const primaryButton = {
+    backgroundColor: "#6B7280",
+    color: "#FFFFFF",
+    border: "none",
+    borderRadius: "6px",
+    padding: "12px 20px",
+    fontWeight: "bold",
     cursor: "pointer"
 };
 
-const darkButtonStyle = {
-    ...buttonStyle,
-    backgroundColor: "#333"
+const secondaryButton = {
+    ...primaryButton,
+    backgroundColor: "#374151"
 };
 
-const adminButtonStyle = {
-    ...buttonStyle,
-    backgroundColor: "#1d4ed8"
+const heroStyle = {
+    minHeight: "430px",
+    backgroundColor: "#111C30",
+    color: "white",
+    display: "flex",
+    alignItems: "center",
+    padding: "55px 9%",
+    boxSizing: "border-box"
 };
 
-const logoutButtonStyle = {
-    ...buttonStyle,
-    backgroundColor: "#991b1b"
+const heroContent = {
+    maxWidth: "650px"
 };
 
-const studioGridStyle = {
+const eyebrow = {
+    color: "#6B7280",
+    fontSize: "12px",
+    fontWeight: "bold",
+    letterSpacing: "3px",
+    marginBottom: "15px"
+};
+
+const heroTitle = {
+    fontSize: "clamp(42px, 6vw, 68px)",
+    lineHeight: "1.1",
+    margin: "0 0 20px"
+};
+
+const heroDescription = {
+    color: "#D1D5DB",
+    fontSize: "17px",
+    lineHeight: "1.7",
+    maxWidth: "520px"
+};
+
+const welcomeText = {
+    color: "#D1D5DB",
+    fontWeight: "bold"
+};
+
+const heroButton = {
+    backgroundColor: "#6B7280",
+    color: "#FFFFFF",
+    border: "none",
+    borderRadius: "6px",
+    padding: "14px 24px",
+    marginTop: "15px",
+    fontSize: "15px",
+    fontWeight: "bold",
+    cursor: "pointer"
+};
+
+const studioSection = {
+    padding: "65px 7%"
+};
+
+const sectionHeading = {
+    marginBottom: "30px"
+};
+
+const sectionTitle = {
+    fontSize: "34px",
+    margin: "0 0 10px",
+    color: "#FFFFFF"
+};
+
+const sectionDescription = {
+    color: "#D1D5DB",
+    lineHeight: "1.6"
+};
+
+const studioGrid = {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-    gap: "20px"
+    gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+    gap: "25px"
 };
 
-const cardStyle = {
-    backgroundColor: "white",
-    border: "1px solid #ddd",
-    borderRadius: "10px",
-    padding: "20px",
-    boxShadow: "0 2px 5px rgba(0,0,0,0.1)"
+const studioCard = {
+    backgroundColor: "#111C30",
+    borderRadius: "12px",
+    padding: "25px",
+    border: "1px solid #263653",
+    boxShadow: "0 5px 18px rgba(0, 0, 0, 0.35)",
+    display: "flex",
+    flexDirection: "column"
+};
+
+const studioImage = {
+    width: "100%",
+    height: "190px",
+    objectFit: "cover",
+    borderRadius: "8px",
+    marginBottom: "18px"
+};
+
+const studioCardTop = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "10px"
+};
+
+const studioCategory = {
+    fontSize: "10px",
+    fontWeight: "bold",
+    letterSpacing: "1.5px",
+    color: "#9CA3AF"
+};
+
+const statusBadge = {
+    fontSize: "11px",
+    fontWeight: "bold",
+    padding: "6px 10px",
+    borderRadius: "20px",
+    textTransform: "capitalize"
+};
+
+const studioName = {
+    color: "#FFFFFF",
+    fontSize: "23px",
+    marginBottom: "10px"
+};
+
+const studioDescription = {
+    color: "#D1D5DB",
+    lineHeight: "1.6",
+    minHeight: "75px"
+};
+
+const studioDetails = {
+    borderTop: "1px solid #263653",
+    borderBottom: "1px solid #263653",
+    padding: "12px 0",
+    marginTop: "10px",
+    fontSize: "13px",
+    lineHeight: "1.5",
+    color: "#D1D5DB"
+};
+
+const cardFooter = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "10px",
+    marginTop: "20px"
+};
+
+const priceLabel = {
+    color: "#9CA3AF",
+    fontSize: "11px"
+};
+
+const price = {
+    color: "#FFFFFF",
+    margin: "5px 0",
+    fontSize: "21px"
+};
+
+const perHour = {
+    fontSize: "12px",
+    fontWeight: "normal",
+    color: "#D1D5DB"
+};
+
+const cardButton = {
+    backgroundColor: "#2583FF",
+    color: "white",
+    border: "none",
+    borderRadius: "6px",
+    padding: "11px 15px",
+    fontWeight: "bold",
+    cursor: "pointer"
+};
+
+const bottomBanner = {
+    backgroundColor: "#374151",
+    textAlign: "center",
+    padding: "55px 20px",
+    color: "#FFFFFF"
+};
+
+const footerStyle = {
+    backgroundColor: "#080D19",
+    color: "#FFFFFF",
+    textAlign: "center",
+    padding: "35px 20px",
+    fontSize: "13px"
+};
+
+const footerLogo = {
+    color: "#9CA3AF",
+    margin: "0 0 10px",
+    fontSize: "25px"
+};
+
+const innerPageStyle = {
+    textAlign: "center",
+    padding: "50px"
 };
 
 export default App;

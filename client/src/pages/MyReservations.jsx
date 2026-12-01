@@ -81,10 +81,22 @@ function MyReservations() {
 
     const getStatusStyle = (status) => {
         const styles = {
-            pending: { backgroundColor: "#fef3c7", color: "#92400e" },
-            approved: { backgroundColor: "#dcfce7", color: "#166534" },
-            rejected: { backgroundColor: "#fee2e2", color: "#991b1b" },
-            cancelled: { backgroundColor: "#e5e7eb", color: "#374151" }
+            pending: {
+                backgroundColor: "#fef3c7",
+                color: "#92400e"
+            },
+            approved: {
+                backgroundColor: "#dcfce7",
+                color: "#166534"
+            },
+            rejected: {
+                backgroundColor: "#fee2e2",
+                color: "#991b1b"
+            },
+            cancelled: {
+                backgroundColor: "#e5e7eb",
+                color: "#374151"
+            }
         };
 
         return styles[status] || styles.pending;
@@ -93,15 +105,16 @@ function MyReservations() {
     return (
         <div style={containerStyle}>
             <h1>My Reservations</h1>
+
             <p style={subtitleStyle}>
                 View and track your studio bookings.
             </p>
 
             {loading && <p>Loading your reservations...</p>}
 
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {error && <p style={{ color: "#f87171" }}>{error}</p>}
 
-            {message && <p style={{ color: "#166534" }}>{message}</p>}
+            {message && <p style={{ color: "#D1D5DB" }}>{message}</p>}
 
             {!loading && !error && reservations.length === 0 && (
                 <div style={emptyStyle}>
@@ -173,20 +186,22 @@ const containerStyle = {
     maxWidth: "750px",
     margin: "40px auto",
     padding: "25px",
-    fontFamily: "Arial, sans-serif"
+    fontFamily: "Arial, sans-serif",
+    color: "#FFFFFF"
 };
 
 const subtitleStyle = {
-    color: "#666",
+    color: "#D1D5DB",
     marginBottom: "25px"
 };
 
 const cardStyle = {
-    border: "1px solid #ddd",
+    border: "1px solid #263653",
     borderRadius: "10px",
     padding: "20px",
     marginBottom: "20px",
-    backgroundColor: "#fff"
+    backgroundColor: "#111C30",
+    color: "#FFFFFF"
 };
 
 const headerStyle = {
@@ -207,16 +222,16 @@ const statusStyle = {
 const priceStyle = {
     marginTop: "15px",
     paddingTop: "12px",
-    borderTop: "1px solid #ddd",
+    borderTop: "1px solid #263653",
     fontWeight: "bold",
-    color: "#166534",
+    color: "#FFFFFF",
     fontSize: "18px"
 };
 
 const cancelButtonStyle = {
     marginTop: "15px",
     padding: "10px 16px",
-    backgroundColor: "#dc2626",
+    backgroundColor: "#6B7280",
     color: "white",
     border: "none",
     borderRadius: "5px",
@@ -226,7 +241,9 @@ const cancelButtonStyle = {
 const emptyStyle = {
     textAlign: "center",
     padding: "40px 20px",
-    backgroundColor: "#f9fafb",
+    backgroundColor: "#111C30",
+    color: "#FFFFFF",
+    border: "1px solid #263653",
     borderRadius: "10px"
 };
 
