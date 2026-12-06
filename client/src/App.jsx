@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import api from "./services/api";
 
-import Register from "./pages/Register";
+import Register from "./pages/register.jsx";
 import Login from "./pages/Login";
 import Reservation from "./pages/Reservation";
 import MyReservations from "./pages/MyReservations";
